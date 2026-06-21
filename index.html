@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tommy's Mobile Garage Norfolk – Mobile Mechanic King's Lynn</title>
+  <meta name="description" content="Professional mobile mechanic covering King's Lynn and surrounding Norfolk. We come to your home or workplace. Call Tommy on 07938 006356.">
+  <meta name="theme-color" content="#141414">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #141414;
+      --bg-card:      #1e1e1e;
+      --bg-alt:       #1a1a1a;
+      --accent:       #e8651a;
+      --accent-dark:  #c4501a;
+      --accent-glow:  rgba(232,101,26,.12);
+      --accent-border:rgba(232,101,26,.25);
+      --text:         #ede8e1;
+      --muted:        #888;
+      --border:       #2a2a2a;
+      --success:      #4caf50;
+      --white:        #fff;
+      --radius:       8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    /* ─── LAYOUT HELPERS ─── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .section    { padding: 72px 0; }
+
+    .label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(232,101,26,.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,.25);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── STICKY NAV ─── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(14,14,14,.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+    }
+    .nav-logo .accent { color: var(--accent); }
+    .nav-logo svg { color: var(--accent); flex-shrink: 0; }
+    .nav-phone-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .nav-phone-link svg { width: 17px; height: 17px; }
+    @media (max-width: 400px) {
+      .nav-logo .name-long { display: none; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: #0e0e0e;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 90% 10%, rgba(232,101,26,.13) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 5% 90%, rgba(232,101,26,.07) 0%, transparent 55%);
+      padding: 80px 0 88px;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 7.5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 14px;
+      letter-spacing: -.02em;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-tag {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 36px;
+    }
+    .hero-phone {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+    .hero-phone a { color: inherit; }
+    .hero-phone svg { color: var(--accent); flex-shrink: 0; }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .trust-item svg { color: var(--accent); flex-shrink: 0; }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 44px;
+    }
+    @media (min-width: 540px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 880px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .service-card.cta-card {
+      background: linear-gradient(145deg, rgba(232,101,26,.09), rgba(232,101,26,.04));
+      border-color: var(--accent-border);
+      display: flex;
+      flex-direction: column;
+    }
+    .s-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--accent-glow);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .service-card p {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .price-tag {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-border);
+      letter-spacing: .02em;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .hiw { background: var(--bg-alt); }
+    .hiw-steps {
+      display: grid;
+      gap: 36px;
+      margin-top: 48px;
+    }
+    @media (min-width: 680px) {
+      .hiw-steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .hiw-step { text-align: center; }
+    .step-num {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 1.4rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 4px 18px rgba(232,101,26,.4);
+    }
+    .hiw-step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .hiw-step p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+    .hiw-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-top: 44px;
+    }
+    .hiw-panel p { color: var(--text); font-size: .95rem; line-height: 1.75; }
+    .hiw-panel strong { color: var(--accent); }
+
+    /* ─── BOOKING FORM ─── */
+    .booking { background: var(--bg); }
+    .form-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 32px;
+      margin-top: 40px;
+    }
+    @media (max-width: 560px) {
+      .form-wrap { padding: 24px 18px; }
+    }
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 580px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .full { grid-column: 1 / -1; }
+    }
+    .fg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fg label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .fg input,
+    .fg select,
+    .fg textarea {
+      background: #141414;
+      border: 1px solid #333;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: .95rem;
+      font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    .fg input::placeholder,
+    .fg textarea::placeholder { color: #555; }
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,101,26,.12);
+    }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .fg select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+    .fg select option { background: #1e1e1e; }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .form-actions .btn {
+      width: 100%;
+      justify-content: center;
+      font-size: 1rem;
+      padding: 16px;
+    }
+    .form-note {
+      font-size: .78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .success-box {
+      display: none;
+      background: rgba(76,175,80,.08);
+      border: 1px solid rgba(76,175,80,.3);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .success-box.show { display: block; }
+    .success-box .tick {
+      width: 52px;
+      height: 52px;
+      background: rgba(76,175,80,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--success);
+    }
+    .success-box h3 { color: var(--success); font-size: 1.15rem; margin-bottom: 8px; }
+    .success-box p  { color: var(--muted); font-size: .9rem; }
+
+    /* ─── REVIEWS ─── */
+    .reviews { background: var(--bg-alt); }
+    .reviews-grid {
+      display: grid;
+      gap: 20px;
+      margin-top: 44px;
+    }
+    @media (min-width: 680px) {
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .stars { color: #fbbf24; font-size: 1rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text {
+      font-size: .88rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-size: .85rem; font-weight: 700; color: var(--white); }
+    .reviewer-platform { font-size: .73rem; color: var(--muted); }
+
+    /* ─── SERVICE AREA ─── */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 36px;
+    }
+    @media (min-width: 540px)  { .area-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 860px)  { .area-grid { grid-template-columns: repeat(4, 1fr); } }
+    .area-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: .85rem;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .area-chip:hover { border-color: var(--accent-border); color: var(--text); }
+    .area-chip svg { color: var(--accent); flex-shrink: 0; }
+    .area-note {
+      margin-top: 22px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0c0c0c;
+      border-top: 1px solid var(--border);
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+    @media (min-width: 680px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+    .footer-brand h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .footer-brand p {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .footer-contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .875rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      transition: color .15s;
+    }
+    .footer-contact-link:hover { color: var(--accent); }
+    .footer-col h4 {
+      font-size: .73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .footer-col li {
+      list-style: none;
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .footer-col li a { color: var(--muted); transition: color .15s; }
+    .footer-col li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .77rem;
+      color: var(--muted);
+    }
+
+    /* ─── MOBILE POLISH ─── */
+    @media (max-width: 479px) {
+      .section { padding: 56px 0; }
+      .hero { padding: 60px 0 68px; }
+      .hero-phone { font-size: 1.25rem; }
+      .btn { padding: 13px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ STICKY NAV ═══ -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Tommy's<span class="accent"> Mobile Garage</span><span class="name-long"> Norfolk</span></span>
+    </div>
+    <a href="tel:+447938006356" class="nav-phone-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.37 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      07938 006356
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      King's Lynn &amp; Surrounding Norfolk
+    </div>
+
+    <h1>Tommy's Mobile<br><span class="accent">Garage Norfolk</span></h1>
+    <p class="hero-tag">Trusted Mobile Mechanic — We Come To You</p>
+
+    <div class="hero-phone">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.37 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <a href="tel:+447938006356">+44 7938 006356</a>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#booking" class="btn btn-primary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Book a Repair
+      </a>
+      <a href="tel:+447938006356" class="btn btn-outline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.37 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Call Now
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <span class="trust-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        5-Star Rated
+      </span>
+      <span class="trust-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        No hidden fees
+      </span>
+      <span class="trust-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Same-day available
+      </span>
+      <span class="trust-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        King's Lynn &amp; Norfolk
+      </span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="label">What I Fix</div>
+    <h2 class="title">Services &amp; Pricing</h2>
+    <p class="subtitle">Competitive rates, no hidden costs. All work carried out at your home, workplace, or wherever your car is in Norfolk.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="s-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h3>Diagnostics &amp; Fault Finding</h3>
+        <p>Engine warning lights, fault codes, mystery problems. I'll diagnose the issue and give you an honest assessment before any work starts.</p>
+        <span class="price-tag">From £40</span>
+      </div>
+
+      <div class="service-card">
+        <div class="s-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3>General Repairs &amp; Servicing</h3>
+        <p>Oil changes, filters, belts, fluid top-ups, and general maintenance to keep your car running reliably. Servicing to manufacturer schedule.</p>
+        <span class="price-tag">Quote on request</span>
+      </div>
+
+      <div class="service-card">
+        <div class="s-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h3>Brakes &amp; Suspension</h3>
+        <p>Brake pads, discs, and calipers. Shock absorbers, springs, and steering components — all safety-critical work done properly.</p>
+        <span class="price-tag">From £70</span>
+      </div>
+
+      <div class="service-card">
+        <div class="s-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+        </div>
+        <h3>Battery &amp; Electrical</h3>
+        <p>Battery replacement, alternator testing, starter motors, lighting faults, and electrical diagnostics. Flat battery? I can come straight to you.</p>
+        <span class="price-tag">From £50</span>
+      </div>
+
+      <div class="service-card">
+        <div class="s-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <h3>Pre-Purchase Vehicle Check</h3>
+        <p>Buying a used car? I'll inspect it for hidden faults, accident damage, and mechanical issues before you hand over your money.</p>
+        <span class="price-tag">From £60</span>
+      </div>
+
+      <div class="service-card cta-card">
+        <div class="s-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3>Don't see your problem?</h3>
+        <p>Most jobs can be handled on-site. Give Tommy a call and describe what's happening — no call-out fee for a chat.</p>
+        <a href="tel:+447938006356" class="btn btn-primary" style="font-size:.875rem; padding:11px 20px; margin-top:auto; align-self:flex-start;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.37 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Tommy
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section hiw" id="how-it-works">
+  <div class="container">
+    <div class="label">Mobile Mechanic</div>
+    <h2 class="title">We Come To You</h2>
+    <p class="subtitle">No garage, no tow truck, no waiting around all day. Tommy brings the workshop to your doorstep.</p>
+
+    <div class="hiw-steps">
+      <div class="hiw-step">
+        <div class="step-num">1</div>
+        <h3>Book Online or Call</h3>
+        <p>Fill in the form below or call Tommy on 07938 006356. Describe the problem and tell him where you are.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">2</div>
+        <h3>Tommy Comes To You</h3>
+        <p>Tommy arrives at your home, workplace, or wherever the car is — fully equipped with tools and parts for the job.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">3</div>
+        <h3>Fixed On The Spot</h3>
+        <p>Most repairs are completed in one visit. Tommy explains exactly what was done and only charges for what's needed.</p>
+      </div>
+    </div>
+
+    <div class="hiw-panel">
+      <p><strong>Why mobile?</strong> Finding a garage, booking it in, getting a lift back, then waiting all day — it's a hassle most people can't afford. Tommy's Mobile Garage removes all of that. Whether you're at home in King's Lynn, at work in Downham Market, or broken down on the A10 near Wisbech, Tommy can come to you. Same professional quality, no workshop overheads, and a local face you can trust.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING FORM ═══ -->
+<section class="section booking" id="booking">
+  <div class="container">
+    <div class="label">Get In Touch</div>
+    <h2 class="title">Book a Repair or Enquiry</h2>
+    <p class="subtitle">Fill in the form and Tommy will get back to you to confirm a time. Usually same day or next day.</p>
+
+    <div id="success-box" class="success-box">
+      <div class="tick">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3>Thanks — message received!</h3>
+      <p>Tommy will get back to you shortly to confirm your booking.</p>
+    </div>
+
+    <div class="form-wrap" id="form-wrap">
+      <form id="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-grid">
+
+          <div class="fg">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" placeholder="e.g. John Smith" required autocomplete="name">
+          </div>
+
+          <div class="fg">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 07700 900000" required autocomplete="tel">
+          </div>
+
+          <div class="fg">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email">
+          </div>
+
+          <div class="fg">
+            <label for="vehicle">Vehicle Make &amp; Model *</label>
+            <input type="text" id="vehicle" name="vehicle" placeholder="e.g. Ford Focus 2018" required>
+          </div>
+
+          <div class="fg">
+            <label for="location">Location / Postcode *</label>
+            <input type="text" id="location" name="location" placeholder="e.g. King's Lynn, PE30" required>
+          </div>
+
+          <div class="fg">
+            <label for="datetime">Preferred Date &amp; Time</label>
+            <input type="text" id="datetime" name="preferred_datetime" placeholder="e.g. Wednesday morning">
+          </div>
+
+          <div class="fg full">
+            <label for="issue">Description of the Issue *</label>
+            <textarea id="issue" name="issue" placeholder="Describe the problem — warning lights, noises, what the car is or isn't doing..." required></textarea>
+          </div>
+
+          <div class="fg full">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" placeholder="Anything else Tommy should know — access instructions, best time to call, etc." style="min-height:72px;"></textarea>
+          </div>
+
+          <div class="form-actions full">
+            <button type="submit" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Booking Request
+            </button>
+            <p class="form-note">
+              Or call directly: <a href="tel:+447938006356">07938 006356</a> &nbsp;·&nbsp; Tommy usually responds within a couple of hours.
+            </p>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="label">Customer Reviews</div>
+    <h2 class="title">What Customers Say</h2>
+    <p class="subtitle">Real feedback from local drivers Tommy has helped across Norfolk.</p>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Great communication, advice on faults, and all at the convenience of our workplace. Highly recommended."</p>
+        <div class="reviewer">
+          <div class="avatar">M</div>
+          <div>
+            <div class="reviewer-name">M. Turner</div>
+            <div class="reviewer-platform">Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"He diagnosed and fixed the main issue, turned up on time, explained everything clearly. Good prices and great service."</p>
+        <div class="reviewer">
+          <div class="avatar">J</div>
+          <div>
+            <div class="reviewer-name">J. Williams</div>
+            <div class="reviewer-platform">Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Fantastic speedy service, moved things around to help us when we broke down. Very friendly and reasonably priced."</p>
+        <div class="reviewer">
+          <div class="avatar">S</div>
+          <div>
+            <div class="reviewer-name">S. Clarke</div>
+            <div class="reviewer-platform">Google Review</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE AREA ═══ -->
+<section class="section" id="area">
+  <div class="container">
+    <div class="label">Coverage</div>
+    <h2 class="title">Service Area</h2>
+    <p class="subtitle">Based near King's Lynn, covering West and North Norfolk. Not sure if Tommy covers your area? Give him a call.</p>
+
+    <div class="area-grid">
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>King's Lynn</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Downham Market</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Swaffham</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Fakenham</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hunstanton</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wisbech</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Dersingham</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Sandringham</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Burnham Market</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Castle Rising</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Terrington St Clement</div>
+      <div class="area-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>&amp; surrounding villages</div>
+    </div>
+
+    <p class="area-note">Approximately 20-mile radius from King's Lynn. Call to confirm if you're on the edges.</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h3>Tommy's Mobile Garage Norfolk</h3>
+        <p>Professional mobile mechanic covering King's Lynn and the surrounding area. Honest, reliable, and we come to you.</p>
+        <a href="tel:+447938006356" class="footer-contact-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.37 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +44 7938 006356
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li>Diagnostics &amp; Fault Finding</li>
+          <li>General Repairs &amp; Servicing</li>
+          <li>Brakes &amp; Suspension</li>
+          <li>Battery &amp; Electrical</li>
+          <li>Pre-Purchase Check</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#booking">Book a Repair</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#area">Service Area</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Tommy's Mobile Garage Norfolk. All rights reserved.</span>
+      <span>King's Lynn, Norfolk, PE30</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('booking-form');
+  var wrap = document.getElementById('form-wrap');
+  var box  = document.getElementById('success-box');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    var fd   = new FormData(form);
+    var data = Object.fromEntries(fd.entries());
+    data.submitted_at = new Date().toISOString();
+
+    // Persist locally so admin.html can display it
+    try {
+      var list = JSON.parse(localStorage.getItem('tmg_enquiries') || '[]');
+      list.unshift(data);
+      localStorage.setItem('tmg_enquiries', JSON.stringify(list));
+    } catch (_) {}
+
+    // Submit to Formspree
+    try {
+      var res = await fetch(form.action, {
+        method: 'POST',
+        body: fd,
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok && res.status !== 422) throw new Error();
+    } catch (_) {}
+
+    wrap.style.display = 'none';
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+
+</body>
+</html>
